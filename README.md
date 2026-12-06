@@ -1,16 +1,18 @@
-# MedCV · Medico 4.4
+# MedCV · Medico 4.6
 
 Healthcare CVs and a daily workspace for nurses and nursing students. React, TypeScript and Vite power an offline-capable website and two Android applications.
 
-Live app: https://medico.choicematrix.in/
-Pulse owner console: https://medico.choicematrix.in/pulse/
+Live app: https://medico.choicematrix.in/  
+Pulse owner console: https://medico.choicematrix.in/pulse/  
 Support: help@choicematrix.in
+
+See **[UPGRADE.md](./UPGRADE.md)** for 4.6 changes and the remaining roadmap.  
+See **[CONTRIBUTING.md](./CONTRIBUTING.md)** before opening a PR.
 
 ## Features
 
 - Minimal responsive homepage with one CV action, a subtle 3D document stack, searchable career collections and tools/appearance controls in a compact dialog.
 - Mira floats at the bottom-right; its keyboard-accessible chat panel keeps in-progress answers when closed and resumes saved interviews after reload. Motion respects the device’s reduced-motion preference.
-
 - Exactly 10 free original templates in eight categories and 86 original premium designs. Mira lists only free or verified account-owned designs; premium preview and export recheck the server, without trusting localStorage unlocks.
 - Free custom-layout studio: structure, heading treatments, type, density and accents, with a live PDF preview and portable backup configuration.
 - Mira's animated guided CV interview, with skipped questions, images, repeated entries, saved drafts and editable forms.
@@ -34,6 +36,7 @@ npm run test:documents
 npm run build
 npm run test:pdf
 npm run test:e2e
+npm run audit
 ```
 
 `test:pdf` checks all 96 original designs. Browser checks cover desktop/390px phone layouts, custom/premium galleries, Word/PDF references, guided CVs, workspace/export/backup/offline flows and signed-out Pulse access. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can select a local Chromium.
@@ -42,7 +45,11 @@ npm run test:e2e
 
 ## Backend and privacy
 
-Medico uses Firebase email/password authentication. The app keeps its session on the current device and uses Firebase-issued ID tokens to call `/api/account`. The Cloudflare Worker verifies those tokens and stores account, referral and entitlement records in the `ACCOUNTS` D1 database. Email verification is required for referral and premium actions. The Supabase source and data predate this migration. A Firebase sign-in does not automatically transfer a Supabase account or its credits.
+Medico uses Firebase email/password authentication. The app keeps its session on the current device and uses Firebase-issued ID tokens to call `/api/account`. The Cloudflare Worker verifies those tokens and stores account, referral and entitlement records in the `ACCOUNTS` D1 database. Email verification is required for referral and premium actions.
+
+### Auth migration (important)
+
+The Supabase source and data predate the Firebase migration. **A Firebase sign-in does not automatically transfer a Supabase account or its credits.** Users who still hold legacy Supabase-era entitlements should contact support (help@choicematrix.in) for a verified one-time credit transfer. A self-serve migration path is on the 4.6+ roadmap (see UPGRADE.md).
 
 Firebase hosts the verification and password reset pages. If the hosted reset page fails to open, use **Forgot or need to set your password?** and then **Use the original reset link** after requesting the email. Paste the original Firebase link and choose a new password. Configure Firebase Email/Password authentication and authorize `medico.choicematrix.in` for email return links.
 
@@ -71,4 +78,11 @@ Pulse uses Cloudflare Access for the configured owner Gmail. The Worker validate
 
 ## Known limits
 
-PDFs use built-in Latin fonts; full complex-script support needs bundled Unicode fonts. There is no general cloud CV library, background notification service, install attestation or clinical decision engine. Word import rebuilds text instead of reproducing arbitrary layouts. Template gating is an entitlement control, not DRM for files already downloaded. All premium designs are original; no third-party paid template code or assets are redistributed. See `release/template-research.md` for references.
+- PDFs use built-in Latin fonts; full complex-script support needs bundled Unicode fonts (roadmap item).
+- There is no general cloud CV library, background notification service, install attestation or clinical decision engine.
+- Word import rebuilds text instead of reproducing arbitrary layouts.
+- Template gating is an entitlement control, not DRM for files already downloaded.
+- All premium designs are original; no third-party paid template code or assets are redistributed.
+- Legacy Supabase credits do not auto-migrate to Firebase accounts (see Backend section).
+
+See `release/template-research.md` and `DESIGN_SOURCES.md` for design references.
