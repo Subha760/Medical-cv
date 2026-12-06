@@ -1,37 +1,69 @@
 import { Component, ErrorInfo, ReactNode } from "react";
+
 export default class ErrorBoundary extends Component<
   { children: ReactNode },
-  { error: boolean }
+  { error: boolean; message: string }
 > {
-  state = { error: false };
-  static getDerivedStateFromError() {
-    return { error: true };
+  state = { error: false, message: "" };
+
+  static getDerivedStateFromError(error: Error) {
+    return {
+      error: true,
+      message: error?.message ? String(error.message).slice(0, 160) : "",
+    };
   }
+
   componentDidCatch(_error: Error, _info: ErrorInfo) {
-    /* Do not log personal CV contents. */
+    /* Do not log personal CV contents or stack frames that may contain draft text. */
   }
+
+  private recover = () => {
+    try {
+      window.location.hash = "/settings";
+    } catch {
+      /* hash routing fallback */
+    }
+    window.location.reload();
+  };
+
   render() {
-    return this.state.error ? (
-      <main className="container" style={{ padding: 32 }}>
+    if (!this.state.error) return this.props.children;
+
+    return (
+      <main
+        className="container"
+        style={{ padding: 32 }}
+        role="alert"
+        aria-live="assertive"
+      >
         <h1>Your saved work needs attention</h1>
         <p>
           Nothing has been deleted. Open Settings to download a backup or
-          recover the previous revision.
+          recover the previous revision. Your drafts remain on this device.
         </p>
-        <a
-          className="btn btn-primary"
-          href="#/settings"
-          onClick={(e) => {
-            e.preventDefault();
-            window.location.hash = "/settings";
-            window.location.reload();
-          }}
-        >
-          Open recovery settings
-        </a>
+        {this.state.message ? (
+          <p className="muted" style={{ fontSize: "0.9rem" }}>
+            Technical detail (safe to share with support): {this.state.message}
+          </p>
+        ) : null}
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={this.recover}
+            autoFocus
+          >
+            Open recovery settings
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => window.location.reload()}
+          >
+            Reload page
+          </button>
+        </div>
       </main>
-    ) : (
-      this.props.children
     );
   }
 }
