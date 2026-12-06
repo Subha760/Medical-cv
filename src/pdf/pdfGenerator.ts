@@ -2,6 +2,8 @@ import { jsPDF } from "jspdf";
 import { CvDocument, SECTION_LABELS } from "../types/cv";
 import { resolveCvTemplate } from "../data/customTemplates";
 import { colorRgb } from "../data/colorPalette";
+import { normalisePdfText } from "../utils/pdfText";
+
 type RGB = [number, number, number];
 interface Block {
   key: string;
@@ -13,15 +15,17 @@ interface Block {
     bullets?: boolean;
   }>;
 }
+
 function blocksFor(d: CvDocument): Block[] {
   const blocks: Block[] = [];
   const add = (key: string, text: string) => {
-    if (text.trim())
+    const cleaned = normalisePdfText(text);
+    if (cleaned)
       blocks.push({
         key,
         title: SECTION_LABELS[key],
         entries: [
-          { body: text, bullets: ["skills", "achievements"].includes(key) },
+          { body: cleaned, bullets: ["skills", "achievements"].includes(key) },
         ],
       });
   };
@@ -47,17 +51,23 @@ function blocksFor(d: CvDocument): Block[] {
       key: "experience",
       title: SECTION_LABELS.experience,
       entries: d.experience.map((e) => ({
-        heading: [e.position, e.hospital].filter(Boolean).join(" | "),
-        meta: [
-          e.department,
-          e.specialty,
-          [e.startDate, e.endDate].filter(Boolean).join(" - "),
-        ]
-          .filter(Boolean)
-          .join(" | "),
-        body: [e.responsibilities, e.achievements, e.clinicalSkills.join("\n")]
-          .filter(Boolean)
-          .join("\n"),
+        heading: normalisePdfText(
+          [e.position, e.hospital].filter(Boolean).join(" | "),
+        ),
+        meta: normalisePdfText(
+          [
+            e.department,
+            e.specialty,
+            [e.startDate, e.endDate].filter(Boolean).join(" - "),
+          ]
+            .filter(Boolean)
+            .join(" | "),
+        ),
+        body: normalisePdfText(
+          [e.responsibilities, e.achievements, e.clinicalSkills.join("\n")]
+            .filter(Boolean)
+            .join("\n"),
+        ),
         bullets: true,
       })),
     });
@@ -66,14 +76,18 @@ function blocksFor(d: CvDocument): Block[] {
       key: "education",
       title: SECTION_LABELS.education,
       entries: d.education.map((e) => ({
-        heading: [e.degree, e.institution].filter(Boolean).join(" | "),
-        meta: [
-          e.location,
-          [e.startYear, e.graduationYear].filter(Boolean).join(" - "),
-          e.grade,
-        ]
-          .filter(Boolean)
-          .join(" | "),
+        heading: normalisePdfText(
+          [e.degree, e.institution].filter(Boolean).join(" | "),
+        ),
+        meta: normalisePdfText(
+          [
+            e.location,
+            [e.startYear, e.graduationYear].filter(Boolean).join(" - "),
+            e.grade,
+          ]
+            .filter(Boolean)
+            .join(" | "),
+        ),
       })),
     });
   if (d.certifications.length)
@@ -81,14 +95,16 @@ function blocksFor(d: CvDocument): Block[] {
       key: "certifications",
       title: SECTION_LABELS.certifications,
       entries: d.certifications.map((c) => ({
-        heading: c.name,
-        meta: [
-          c.issuingBody,
-          c.issueDate ? `Issued: ${c.issueDate}` : "",
-          c.expiryDate ? `Expires: ${c.expiryDate}` : "",
-        ]
-          .filter(Boolean)
-          .join(" | "),
+        heading: normalisePdfText(c.name),
+        meta: normalisePdfText(
+          [
+            c.issuingBody,
+            c.issueDate ? `Issued: ${c.issueDate}` : "",
+            c.expiryDate ? `Expires: ${c.expiryDate}` : "",
+          ]
+            .filter(Boolean)
+            .join(" | "),
+        ),
       })),
     });
   if (d.languages.length)
@@ -96,8 +112,8 @@ function blocksFor(d: CvDocument): Block[] {
       key: "languages",
       title: SECTION_LABELS.languages,
       entries: d.languages.map((l) => ({
-        heading: l.language,
-        meta: l.proficiency,
+        heading: normalisePdfText(l.language),
+        meta: normalisePdfText(l.proficiency),
       })),
     });
   for (const key of [
@@ -114,11 +130,13 @@ function blocksFor(d: CvDocument): Block[] {
     if (s.title || s.entries.length)
       blocks.push({
         key: `custom-${i}`,
-        title: s.title || "Additional Section",
+        title: normalisePdfText(s.title) || "Additional Section",
         entries: s.entries.map((e) => ({
-          heading: e.heading,
-          meta: [e.date, e.location].filter(Boolean).join(" | "),
-          body: e.description,
+          heading: normalisePdfText(e.heading),
+          meta: normalisePdfText(
+            [e.date, e.location].filter(Boolean).join(" | "),
+          ),
+          body: normalisePdfText(e.description),
         })),
       });
   });
@@ -144,6 +162,7 @@ function blocksFor(d: CvDocument): Block[] {
     return index(a.key) - index(b.key);
   });
 }
+
 /** Column-aware renderer. Every preset changes structure, header or heading treatment. */
 export function generateCvPdf(doc: CvDocument): Blob {
   const t = resolveCvTemplate(doc),
@@ -226,10 +245,11 @@ export function generateCvPdf(doc: CvDocument): Blob {
     step = gap,
     align: "left" | "center" = "left",
   ) {
-    if (!value) return;
+    const cleaned = normalisePdfText(value);
+    if (!cleaned) return;
     pdf.setFont(font, bold ? "bold" : "normal");
     pdf.setFontSize(size);
-    const rows = pdf.splitTextToSize(value, width) as string[];
+    const rows = pdf.splitTextToSize(cleaned, width) as string[];
     for (const row of rows) {
       space(step);
       pdf.setFont(font, bold ? "bold" : "normal");
@@ -279,8 +299,7 @@ export function generateCvPdf(doc: CvDocument): Blob {
     width = mainWidth;
   }
   const headerX = x,
-    headerWidth = width,
-    headerY = y;
+    headerWidth = width;
   if (t.header === "banner") {
     pdf.setFillColor(...accent);
     pdf.roundedRect(x - 12, 36, width + 24, 90, 5, 5, "F");
@@ -485,7 +504,7 @@ export function generateCvPdf(doc: CvDocument): Blob {
         if (entry.bullets) {
           for (const line of entry.body
             .split(/\n|;\s*/)
-            .map((v) => v.trim().replace(/^[•*\-]\s*/, ""))
+            .map((v) => normalisePdfText(v.replace(/^[•*\-]\s*/, "")))
             .filter(Boolean))
             text("• " + line, bodySize, false, ink, gap);
         } else text(entry.body, bodySize, false, ink, gap);
@@ -561,6 +580,7 @@ export function generateCvPdf(doc: CvDocument): Blob {
   }
   return pdf.output("blob");
 }
+
 export function suggestedFileName(doc: CvDocument): string {
   return `${(doc.label || doc.personalInfo.fullName || "CV").replace(/[^A-Za-z0-9_-]+/g, "_")}_${doc.id.slice(0, 8)}.pdf`;
 }
