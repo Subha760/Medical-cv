@@ -26,12 +26,12 @@ export default function PdfPages({ blob, thumbnail=false }: { blob: Blob; thumbn
       try {
         const pdfjs=await import('pdfjs-dist/legacy/build/pdf.mjs');
         if(cancelled) return;
-        sharedWorker ??= pdfjs.PDFWorker.fromPort({port:new PdfWorker()});
+        sharedWorker ??= pdfjs.PDFWorker.create({port:new PdfWorker()});
         const data = new Uint8Array(await readPdf(blob));
         if(cancelled) return;
         // Explicit worker ownership keeps destroying one preview from destroying
         // the shared PDF message handler used by other previews and new designs.
-        task=pdfjs.getDocument({data, worker:sharedWorker, useSystemFonts:true, isEvalSupported:false});
+        task=pdfjs.getDocument({data, worker:sharedWorker, useSystemFonts:true});
         const doc=await task.promise;
         for(let i=1;i<=(thumbnail ? 1 : doc.numPages);i++) {
           if(cancelled) break;
@@ -40,11 +40,11 @@ export default function PdfPages({ blob, thumbnail=false }: { blob: Blob; thumbn
           const viewport=page.getViewport({scale:thumbnail ? .8 : 1.5});
           canvas.width=Math.ceil(viewport.width); canvas.height=Math.ceil(viewport.height);
           canvas.setAttribute('role','img'); canvas.setAttribute('aria-label',`CV page ${i} of ${doc.numPages}`);
-          await page.render({canvasContext:canvas.getContext('2d')!, viewport}).promise;
+          await page.render({canvas, viewport}).promise;
           if(!cancelled) node.appendChild(canvas);
           page.cleanup();
         }
-      } catch (cause) { console.error('PDF preview failed: '+(cause instanceof Error ? cause.name+': '+cause.message+' '+cause.stack : String(cause))); if(!cancelled) setError('Preview could not load. You can still download the PDF.'); }
+      } catch (cause) { /* Avoid logging potentially private document content. */ if(!cancelled) setError('Preview could not load. You can still download the PDF.'); }
     }
     const observer=new IntersectionObserver(entries => { if(entries.some(e=>e.isIntersecting)) { observer.disconnect(); void render(); } },{rootMargin:'150px'});
     observer.observe(node);
