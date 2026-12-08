@@ -46,21 +46,21 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: gradle -p android connectedMedicoDebugAndroidTest connectedPulseDebugAndroidTest || { adb logcat -d -s chromium MedCV; exit 1; }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Medico-Android
           path: |
             android/app/build/outputs/apk/medico/**/*.apk
             android/app/build/outputs/bundle/medicoRelease/*.aab
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Pulse-Android
           path: |
             android/app/build/outputs/apk/pulse/**/*.apk
             android/app/build/outputs/bundle/pulseRelease/*.aab
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Android-instrumentation-reports
