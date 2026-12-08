@@ -24,6 +24,7 @@ import {
   INTERVIEW_QUESTIONS,
 } from "../workspace/assistants";
 import { downloadFile } from "../utils/download";
+import { credentialCalendar } from "../workspace/credentialCalendar";
 import "../styles/workspace.css";
 const TABS = [
   "Overview",
@@ -436,6 +437,17 @@ export default function WorkspacePage() {
             >
               Import dates from saved CVs
             </button>
+            <div className="credential-calendar-actions">
+              <button className="btn btn-secondary" disabled={!credentials.length} onClick={async () => {
+                try {
+                  await downloadFile(new Blob([credentialCalendar(credentials)], { type: "text/calendar" }), "medcv-credential-reminders.ics");
+                  setMessage("Calendar prepared. Import it into your calendar app to enable reminders.");
+                } catch {
+                  setError("Could not export your calendar. Please try again.");
+                }
+              }}>Export renewal reminders (.ics)</button>
+              <p className="muted">Includes 30-, 7- and 1-day reminders. Your calendar app controls notifications after import. No account or cloud upload required.</p>
+            </div>
             <div className="entry-list">
               {credentials.map((c) => (
                 <article key={c.id}>

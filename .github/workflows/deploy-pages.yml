@@ -27,6 +27,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:pdf
+      - run: npm run test:documents
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - name: Prevent the automatic source build overwriting production
         uses: actions/github-script@v7
         with:
