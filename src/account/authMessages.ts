@@ -19,6 +19,9 @@ export function authErrorMessage(
     "auth/network-request-failed":
       "Could not connect to sign-in. Check your internet connection and try again.",
     "auth/invalid-email": "Enter a valid email address.",
+    "auth/unauthorized-domain": "Email verification is not configured for this domain. Contact support; your local work is unchanged.",
+    "auth/operation-not-allowed": "This sign-in method is not enabled. Contact support; you can still use offline tools.",
+    "auth/quota-exceeded": "The email service reached its sending quota. Try again later or contact support.",
     "auth/too-many-requests":
       "Too many attempts. Wait a few minutes, then try again.",
     "auth/expired-action-code":

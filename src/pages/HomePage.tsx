@@ -160,6 +160,10 @@ export default function HomePage() {
                   <AppIcon name="arrow" />
                 </button>
               </div>
+              <div className="studio-quick-actions" aria-label="Quick actions">
+                <button className="home-button home-button--secondary" onClick={()=>navigate("/saved")}>Saved CVs <AppIcon name="arrow"/></button>
+                <button className="home-button home-button--secondary" onClick={()=>navigate("/workspace")}>Daily workspace <AppIcon name="arrow"/></button>
+              </div>
               <div className="home-proof">
                 <span>10 free designs</span>
                 <span>Private local drafts</span>

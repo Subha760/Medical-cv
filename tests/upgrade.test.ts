@@ -143,3 +143,16 @@ assert(!reminders.includes("20270230"));
 assert(reminders.split("\r\n").every(line => Buffer.byteLength(line) <= 75));
 assert(reminders.endsWith("END:VCALENDAR\r\n"));
 console.log("PASS: credential calendar reminders, invalid dates, duplicates, injection and UTF-8 line folding.");
+
+const { encryptBackup, decryptBackup } = await import("../src/storage/encryptedBackup");
+const phrase = "long-test-passphrase";
+const backupRaw = JSON.stringify({private:"नर्सिंग confidential CV"});
+const encrypted = await encryptBackup(backupRaw,phrase);
+assert(!encrypted.includes("confidential"));
+assert.equal(await decryptBackup(encrypted,phrase),backupRaw);
+assert.notEqual(await encryptBackup(backupRaw,phrase),encrypted);
+await assert.rejects(decryptBackup(encrypted,"incorrect passphrase"),/Could not unlock/);
+const changed=JSON.parse(encrypted); changed.data=(changed.data[0]==="A"?"B":"A")+changed.data.slice(1);
+await assert.rejects(decryptBackup(JSON.stringify(changed),phrase),/Could not unlock/);
+await assert.rejects(encryptBackup(backupRaw,"short"),/12 characters/);
+console.log("PASS: encrypted backup roundtrip, randomization, tamper rejection and wrong passphrase.");

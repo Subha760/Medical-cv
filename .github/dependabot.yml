@@ -9,10 +9,16 @@ updates:
     labels:
       - dependencies
     groups:
+      pdf-renderer:
+        patterns: ["pdfjs-dist"]
+      react-runtime:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       production-deps:
         dependency-type: production
+        exclude-patterns: ["pdfjs-dist", "react", "react-dom"]
       dev-deps:
         dependency-type: development
+        exclude-patterns: ["@types/react", "@types/react-dom"]
 
   - package-ecosystem: github-actions
     directory: "/"
