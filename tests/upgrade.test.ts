@@ -127,3 +127,19 @@ assert.equal(
 console.log(
   "PASS: private referral payload, CV qualification, spreadsheet-safe CSV and dated account activity.",
 );
+
+const { credentialCalendar } = await import("../src/workspace/credentialCalendar");
+const reminders = credentialCalendar([
+  { id: "1", name: "BLS; renewal\r\nBEGIN:VEVENT", expiry: "2027-03-01" },
+  { id: "1", name: "Duplicate", expiry: "2027-03-01" },
+  { id: "2", name: "Invalid", expiry: "2027-02-30" },
+  { id: "3", name: "नर्सिंग ".repeat(30), expiry: "2027-05-01" },
+], new Date("2026-12-08T12:00:00Z"));
+assert.equal(reminders.match(/^BEGIN:VEVENT\r$/gm)?.length, 2);
+assert(reminders.includes("DTSTART;VALUE=DATE:20270301"));
+for (const n of [30, 7, 1]) assert(reminders.includes("TRIGGER:-P" + n + "D"));
+assert(!reminders.includes("Duplicate"));
+assert(!reminders.includes("20270230"));
+assert(reminders.split("\r\n").every(line => Buffer.byteLength(line) <= 75));
+assert(reminders.endsWith("END:VCALENDAR\r\n"));
+console.log("PASS: credential calendar reminders, invalid dates, duplicates, injection and UTF-8 line folding.");

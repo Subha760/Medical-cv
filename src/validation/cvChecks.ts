@@ -1,5 +1,6 @@
 import { CvDocument } from "../types/cv";
 import { CvTemplate } from "../data/templateCatalog";
+import { localDate } from "../workspace/model";
 
 /**
  * Mirrors app/src/main/java/com/medcvmaker/domain/usecase/CvUseCases.kt's
@@ -21,7 +22,7 @@ function isStudentOrAssistant(profession: string): boolean {
 }
 
 function expired(date: string): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date < new Date().toLocaleDateString("en-CA");
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date < localDate(new Date());
 }
 
 export function validateCv(doc: CvDocument): ValidationIssue[] {

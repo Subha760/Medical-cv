@@ -24,6 +24,7 @@ Integration: `upgrade/complete-v4.6` → `main`
 - Resolve the local Android Pulse directory to its packaged index file.
 - Provide the PDF worker with a legacy WebView `String.replaceAll` fallback.
 - Align the npm lockfile root version with 4.6.0.
+- Add offline credential renewal calendar export, UTF-8 folding, validation and tests.
 - Previous CI: 66/68 browser tests passed; Android Pulse offline entry failed. New CI must verify these fixes before release.
 
 ## Roadmap (still open)
@@ -34,7 +35,7 @@ Integration: `upgrade/complete-v4.6` → `main`
 4. **Android store package** — production signing, Play Console data-safety form, listing assets (outside this repo’s public tree).
 5. **Deeper a11y pass** — full keyboard + screen-reader audit of Editor, Mira interview, Template gallery and Pulse.
 6. **DOCX fidelity** — improve rebuild quality while keeping the intentional “editable text, not pixel-perfect layout” contract.
-7. **Credential expiry local reminders** — Android notifications; optional web push only with explicit consent.
+7. **Credential expiry reminders** — local calendar export now supports 30-, 7- and 1-day reminders; direct Android notifications and opt-in web push remain open.
 8. **Observability** — privacy-preserving crash signals for PDF/auth paths (no CV content).
 
 ## Compatibility

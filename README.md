@@ -17,7 +17,7 @@ See **[CONTRIBUTING.md](./CONTRIBUTING.md)** before opening a PR.
 - Free custom-layout studio: structure, heading treatments, type, density and accents, with a live PDF preview and portable backup configuration.
 - Mira's animated guided CV interview, with skipped questions, images, repeated entries, saved drafts and editable forms.
 - Local CV drafts, PDF exports, cover letters, photos/signatures, validated backups and recovery.
-- Nursing shift plans, reviewed rota imports, calendar exports, task/credential/study/application tools and 15 rule-based offline assistants. These are not trained generative models or clinical decision systems.
+- Nursing shift plans, reviewed rota imports, calendar exports (including credential renewal reminders at 30, 7 and 1 days), task/credential/study/application tools and 15 rule-based offline assistants. These are not trained generative models or clinical decision systems.
 - Optional verified accounts and a server-authoritative referral ledger. One new verified account completing its first CV earns one credit for its original referrer. Duplicate completions do not earn more credits; installs alone are not counted.
 - Consent-based automatic first-CV completion verification on PDF download; server balances synchronize while visible and after reconnect. Verification sends only the required completion fields.
 - Pulse light/dark owner workspace with mobile account cards, search/filter/sort/pagination, ticket-specific replies, seven-day activity, session countdown, automatic report refresh, audited credit controls and CSV/JSON/print reports.
