@@ -47,7 +47,7 @@ jobs:
               await new Promise(resolve => setTimeout(resolve, 10000));
             }
             throw new Error("The automatic Pages source build did not finish within 10 minutes.");
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
