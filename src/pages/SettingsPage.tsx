@@ -1,5 +1,6 @@
 import { useState } from "react";
 import NavBar from "../components/NavBar";
+import EncryptedBackupPanel from "../components/EncryptedBackupPanel";
 import {
   DATA_KEYS,
   exportBackup,
@@ -91,6 +92,7 @@ export default function SettingsPage() {
             Download backup
           </button>
         </section>
+        <EncryptedBackupPanel />
         <section className="tool-card">
           <h2>Restore from backup</h2>
           <p>

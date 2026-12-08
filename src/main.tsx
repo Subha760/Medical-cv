@@ -7,6 +7,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import "./styles/global.css";
 import "./styles/upgrade.css";
 import "./styles/medico.css";
+import "./styles/studio47.css";
 import "./data/templateRegistry";
 try {
   const code = new URLSearchParams(location.hash.split("?")[1] || "").get(

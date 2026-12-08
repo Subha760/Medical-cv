@@ -56,3 +56,10 @@ npm run test:e2e
 ```
 
 Optional: `npm run test:backend` against disposable Postgres only.
+
+## Studio follow-up
+
+- Responsive saved-document library with search, sorting, duplication and deletion confirmation.
+- Homepage quick access, visual refinements and reduced-motion-aware cards.
+- Local passphrase-encrypted backup files with authenticated encryption and wrong-password/tamper tests. Users can transfer these files themselves; automatic cloud synchronization is not implemented.
+- Production dependency upgrades involving PDF.js 6/React 19 remain separate until Android compatibility can be established.
