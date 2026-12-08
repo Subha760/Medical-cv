@@ -1,65 +1,42 @@
-import { Component, ErrorInfo, ReactNode } from "react";
+import { Component, type ErrorInfo, type ReactNode } from "react";
 
 export default class ErrorBoundary extends Component<
   { children: ReactNode },
-  { error: boolean; message: string }
+  { error: boolean }
 > {
-  state = { error: false, message: "" };
+  state = { error: false };
 
-  static getDerivedStateFromError(error: Error) {
-    return {
-      error: true,
-      message: error?.message ? String(error.message).slice(0, 160) : "",
-    };
+  static getDerivedStateFromError() {
+    return { error: true };
   }
 
   componentDidCatch(_error: Error, _info: ErrorInfo) {
-    /* Do not log personal CV contents or stack frames that may contain draft text. */
+    // Do not expose error messages or stack frames that may include personal CV data.
   }
-
-  private recover = () => {
-    try {
-      window.location.hash = "/settings";
-    } catch {
-      /* hash routing fallback */
-    }
-    window.location.reload();
-  };
 
   render() {
     if (!this.state.error) return this.props.children;
 
     return (
-      <main
-        className="container"
-        style={{ padding: 32 }}
-        role="alert"
-        aria-live="assertive"
-      >
+      <main className="container" style={{ padding: 32 }} role="alert">
         <h1>Your saved work needs attention</h1>
         <p>
-          Nothing has been deleted. Open Settings to download a backup or
-          recover the previous revision. Your drafts remain on this device.
+          Nothing has been deleted by this screen. Open Settings to download a
+          backup or recover a previous revision of your saved work.
         </p>
-        {this.state.message ? (
-          <p className="muted" style={{ fontSize: "0.9rem" }}>
-            Technical detail (safe to share with support): {this.state.message}
-          </p>
-        ) : null}
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
-          <button
-            type="button"
+          <a
             className="btn btn-primary"
-            onClick={this.recover}
-            autoFocus
+            href="#/settings"
+            onClick={(event) => {
+              event.preventDefault();
+              window.location.hash = "/settings";
+              window.location.reload();
+            }}
           >
             Open recovery settings
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => window.location.reload()}
-          >
+          </a>
+          <button type="button" className="btn" onClick={() => window.location.reload()}>
             Reload page
           </button>
         </div>

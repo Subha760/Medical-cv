@@ -65,9 +65,15 @@ public class MainActivity extends Activity {
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         webView.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                WebResourceResponse response = loader.shouldInterceptRequest(request.getUrl());
-                if (response != null) return response;
                 Uri uri = request.getUrl();
+                // AssetsPathHandler serves files, not directory indexes.
+                Uri assetUri = uri;
+                if ("https".equals(uri.getScheme()) && "appassets.androidplatform.net".equals(uri.getHost()) &&
+                    "/assets/web/pulse/".equals(uri.getPath())) {
+                    assetUri = uri.buildUpon().path("/assets/web/pulse/index.html").build();
+                }
+                WebResourceResponse response = loader.shouldInterceptRequest(assetUri);
+                if (response != null) return response;
                 // Public app uses local assets. Pulse permits only its own HTTPS owner-verification resources.
                 if ("https".equals(uri.getScheme()) && "jfweexvfnkotusyajkst.supabase.co".equals(uri.getHost())) return null;
                 if ("https".equals(uri.getScheme()) && java.util.Arrays.asList("identitytoolkit.googleapis.com", "securetoken.googleapis.com", "medico-choicematrix.firebaseapp.com").contains(uri.getHost())) return null;

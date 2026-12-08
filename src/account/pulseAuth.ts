@@ -37,7 +37,9 @@ export const pulseAuthAdapter = {
   getSession: async () => ({ data: { session: read() }, error: null }),
   onAuthStateChange: (fn: (event: string, session: unknown) => void) => {
     listeners.add(fn);
-    queueMicrotask(() => fn("INITIAL_SESSION", read()));
+    void Promise.resolve().then(() => {
+      if (listeners.has(fn)) fn("INITIAL_SESSION", read());
+    });
     return {
       data: { subscription: { unsubscribe: () => listeners.delete(fn) } },
     };

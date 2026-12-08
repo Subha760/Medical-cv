@@ -1,6 +1,6 @@
 # Medico 4.6 upgrade notes
 
-Branch: `upgrade/complete-v4.6`
+Integration: `upgrade/complete-v4.6` → `main`
 
 ## Shipped in this upgrade
 
@@ -17,7 +17,16 @@ Branch: `upgrade/complete-v4.6`
 - README clarifications on Firebase migration and known limits
 - Manifest / index meta polish for PWA and share previews
 
-## Roadmap (still open — tracked as issues)
+### Integration and reliability fixes
+
+- Preserve both Firebase recovery and 4.6 upgrade histories; their authentication source files are identical.
+- Restore an accessible recovery settings link and suppress potentially sensitive raw exception text.
+- Resolve the local Android Pulse directory to its packaged index file.
+- Provide the PDF worker with a legacy WebView `String.replaceAll` fallback.
+- Align the npm lockfile root version with 4.6.0.
+- Previous CI: 66/68 browser tests passed; Android Pulse offline entry failed. New CI must verify these fixes before release.
+
+## Roadmap (still open)
 
 1. **Unicode PDF fonts** — embed Noto Sans (or subset) for Indian and other scripts; current jsPDF path uses built-in Latin fonts only.
 2. **Optional encrypted cloud draft backup** — user-controlled, privacy-preserving multi-device sync without becoming a general cloud CV library by default.
