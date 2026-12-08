@@ -10,7 +10,7 @@ export default defineConfig({
     target: "chrome70",
     rollupOptions: { input: { main: "index.html", pulse: "pulse/index.html" } },
   },
-  worker: { rollupOptions: { output: { banner: workerCompatibility + "if(!String.prototype.replaceAll)Object.defineProperty(String.prototype,\"replaceAll\",{value:function(search,replacement){if(this==null)throw new TypeError(\"Invalid receiver\");if(search instanceof RegExp){if(!search.global)throw new TypeError(\"replaceAll requires a global RegExp\");return String(this).replace(search,replacement)}return String(this).replace(new RegExp(String(search).replace(/[.*+?^$\\x7b\\x7d()|[\\]\\\\]/g,\"\\\\banner: workerCompatibility\"),\"g\"),replacement)},configurable:true,writable:true});" } } },
+  worker: { rollupOptions: { output: { banner: workerCompatibility + "if(!String.prototype.replaceAll)Object.defineProperty(String.prototype,\"replaceAll\",{value:function(search,replacement){\"use strict\";if(this==null)throw new TypeError(\"Invalid receiver\");if(search instanceof RegExp){if(!search.global)throw new TypeError(\"replaceAll requires a global RegExp\");return String(this).replace(search,replacement)}return String(this).replace(new RegExp(String(search).replace(/[.*+?^$\\x7b\\x7d()|[\\]\\\\]/g,\"\\\\$&\"),\"g\"),replacement)},configurable:true,writable:true});" } } },
   plugins: [react()],
   server: {
     host: "0.0.0.0",
