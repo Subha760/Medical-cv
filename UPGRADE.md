@@ -63,3 +63,6 @@ Optional: `npm run test:backend` against disposable Postgres only.
 - Homepage quick access, visual refinements and reduced-motion-aware cards.
 - Local passphrase-encrypted backup files with authenticated encryption and wrong-password/tamper tests. Users can transfer these files themselves; automatic cloud synchronization is not implemented.
 - Production dependency upgrades involving PDF.js 6/React 19 remain separate until Android compatibility can be established.
+
+- Separate Dependabot PDF and React major-version updates from other production updates; keep Android compatibility checks mandatory.
+- Improve workspace dark-theme surfaces, responsive heading and current-page navigation.

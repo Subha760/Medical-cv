@@ -35,7 +35,6 @@ export default function EncryptedBackupPanel() {
           const plain=await decryptBackup(await file.text(),password);
           if (!window.confirm("Replace current records with this unlocked backup?")) return;
           restoreBackup(plain);
-          window.dispatchEvent(new Event("medico:data-restored"));
           setMessage("Encrypted backup restored.");
         });
       }}/>

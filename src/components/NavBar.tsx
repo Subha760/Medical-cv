@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./NavBar.css";
 import AppIcon from "./AppIcon";
 
@@ -105,13 +105,13 @@ export default function NavBar({
           </button>
         ) : (
           <nav className="nav-bar__links">
-            <Link to="/workspace">Daily workspace</Link>
-            <Link to="/new">Templates</Link>
-            <Link to="/saved">My Saved CVs</Link>
-            <Link to="/cover-letter">Cover Letter</Link>
-            <Link to="/import">Document studio</Link>
-            <Link to="/account">Account</Link>
-            <Link to="/settings">Settings</Link>
+            <NavLink to="/workspace" end>Daily workspace</NavLink>
+            <NavLink to="/new" end>Templates</NavLink>
+            <NavLink to="/saved" end>My Saved CVs</NavLink>
+            <NavLink to="/cover-letter" end>Cover Letter</NavLink>
+            <NavLink to="/import" end>Document studio</NavLink>
+            <NavLink to="/account" end>Account</NavLink>
+            <NavLink to="/settings" end>Settings</NavLink>
             <Link to="/new" className="nav-bar__cta">
               Build my CV
             </Link>
@@ -120,13 +120,13 @@ export default function NavBar({
       </div>
       {!compact && (
         <nav className="mobile-links" aria-label="Quick navigation">
-          <Link to="/workspace">Workspace</Link>
-          <Link to="/settings">Settings</Link>
-          <Link to="/new">Templates</Link>
-          <Link to="/saved">Saved CVs</Link>
-          <Link to="/import">Import</Link>
-          <Link to="/account">Account</Link>
-          <Link to="/cover-letter">Cover letter</Link>
+          <NavLink to="/workspace" end>Workspace</NavLink>
+          <NavLink to="/settings" end>Settings</NavLink>
+          <NavLink to="/new" end>Templates</NavLink>
+          <NavLink to="/saved" end>Saved CVs</NavLink>
+          <NavLink to="/import" end>Import</NavLink>
+          <NavLink to="/account" end>Account</NavLink>
+          <NavLink to="/cover-letter" end>Cover letter</NavLink>
         </nav>
       )}
     </header>
